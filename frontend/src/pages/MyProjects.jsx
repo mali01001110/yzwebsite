@@ -4,6 +4,7 @@ import {
   Globe2,
   Gamepad2,
   Monitor,
+  Images,
   ArrowUpRight,
 } from 'lucide-react';
 import Section from '../components/Section';
@@ -70,6 +71,13 @@ const PROJECTS = [
     description: 'A PC hardware and gaming marketplace for Côte d’Ivoire',
     stack: 'React // Django REST',
     Icon: Monitor,
+  },
+  {
+    name: 'Lyons Web Photo Gallery',
+    url: 'https://github.com/mali01001110/lyons_web_photo_gallery',
+    description: 'Family Photo Gallery React Web App',
+    stack: 'React // TypeScript',
+    Icon: Images,
   },
 ];
 

@@ -108,6 +108,7 @@ export const TRANSLATIONS = {
   'Professional portfolio website': 'Site web de portfolio professionnel',
   'A cinematic atlas of a fictional planetary system': 'Un atlas cinématographique d’un système planétaire fictif',
   'A PC hardware and gaming marketplace for Côte d’Ivoire': 'Une marketplace de matériel informatique et de jeux vidéo en Côte d’Ivoire',
+  'Family Photo Gallery React Web App': 'Application web de galerie photo familiale avec React',
   OPEN: 'OUVRIR',
   Build: 'Compilation',
   'Academic record // archive access': 'Parcours académique // accès aux archives',
