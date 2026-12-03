@@ -106,6 +106,8 @@ export const TRANSLATIONS = {
   'A monochrome video game library browser powered by RAWG': 'Une bibliothèque de jeux vidéo monochrome, propulsée par RAWG',
   'A portfolio design inspired by retro Windows and Y2K': 'Un portfolio inspiré de Windows rétro et de l’esthétique Y2K',
   'Professional portfolio website': 'Site web de portfolio professionnel',
+  'A cinematic atlas of a fictional planetary system': 'Un atlas cinématographique d’un système planétaire fictif',
+  'A PC hardware and gaming marketplace for Côte d’Ivoire': 'Une marketplace de matériel informatique et de jeux vidéo en Côte d’Ivoire',
   OPEN: 'OUVRIR',
   Build: 'Compilation',
   'Academic record // archive access': 'Parcours académique // accès aux archives',

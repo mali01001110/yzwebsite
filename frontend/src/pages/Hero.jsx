@@ -17,7 +17,7 @@ const BOOT_LOG = [
 ];
 
 const STATS = [
-  { value: '03', label: 'Public repos' },
+  { value: '19', label: 'Public repos' },
   { value: '02', label: 'Harvard CS50 certs' },
   { value: 'FR / EN', label: 'Bilingual' },
   { value: 'Law Degree', label: 'Bac +2' },

@@ -57,6 +57,20 @@ const PROJECTS = [
     stack: 'React // Django',
     Icon: Globe2,
   },
+  {
+    name: 'Aetherium Celeste',
+    url: 'https://github.com/mali01001110/aetherium-web',
+    description: 'A cinematic atlas of a fictional planetary system',
+    stack: 'React // TypeScript',
+    Icon: Globe2,
+  },
+  {
+    name: 'PC Paradis',
+    url: 'https://github.com/mali01001110/pc-paradis-ci',
+    description: 'A PC hardware and gaming marketplace for Côte d’Ivoire',
+    stack: 'React // Django REST',
+    Icon: Monitor,
+  },
 ];
 
 function MyProjects() {
