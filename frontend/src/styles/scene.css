@@ -1,0 +1,283 @@
+/* ==========================================================================
+   The fixed scene: deep space, nebulae, stars and the planet.
+   Everything here is decorative and sits under the content (z-space / z-planet).
+   ========================================================================== */
+
+/* — Space — */
+
+.space {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-space);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.space__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 55% 45%, rgba(var(--rgb-deep), 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 90% 80% at 100% 100%, rgba(var(--rgb-midnight), 0.9) 0%, transparent 60%),
+    linear-gradient(180deg, rgb(var(--rgb-void)) 0%, rgb(var(--rgb-dark-violet)) 55%, rgb(var(--rgb-void)) 100%);
+}
+
+.space__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 55%, rgba(var(--rgb-void), 0.75) 100%);
+}
+
+.nebula {
+  position: absolute;
+  inset: -4% -2% -14%;
+}
+
+.nebula__plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nebula__plate--primary {
+  opacity: 0.9;
+  mix-blend-mode: screen;
+}
+
+.nebula__plate--haze {
+  opacity: 0.7;
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+}
+
+.starfield__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  animation: twinkle 6s ease-in-out infinite;
+}
+
+.starfield__layer--mid {
+  animation-duration: 8s;
+  animation-delay: -2s;
+}
+
+.starfield__layer--near {
+  animation-duration: 11s;
+  animation-delay: -5s;
+}
+
+.dust {
+  position: absolute;
+  inset: 0;
+}
+
+.dust__mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(var(--rgb-lavender), 0.8);
+  box-shadow: 0 0 6px rgba(var(--rgb-lavender), 0.8);
+  animation: drift linear infinite;
+}
+
+/* — Planet stage — */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-planet);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.stage__body {
+  will-change: transform;
+}
+
+.stage__anchor {
+  position: relative;
+  width: min(68vh, 44vw);
+  aspect-ratio: 1;
+}
+
+.orbits {
+  position: absolute;
+  inset: -45%;
+  width: 190%;
+  height: 190%;
+  max-width: none;
+  overflow: visible;
+}
+
+.orbits ellipse {
+  fill: none;
+  stroke: rgba(var(--rgb-violet), 0.42);
+  stroke-width: 1.4;
+}
+
+.orbits ellipse + ellipse {
+  stroke: rgba(var(--rgb-lavender), 0.22);
+}
+
+.planet {
+  position: relative;
+}
+
+/* Atmosphere: blooms outside the disc into space. */
+.planet__halo {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--rgb-violet), 0.6) 0%,
+    rgba(var(--rgb-violet), 0.45) 42%,
+    rgba(var(--rgb-violet), 0.18) 50%,
+    rgba(var(--rgb-royal), 0.08) 58%,
+    transparent 70%
+  );
+}
+
+.planet__disc {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgb(var(--rgb-deep));
+  /* Isolate so the lights' `screen` blend only mixes with the planet. */
+  isolation: isolate;
+}
+
+.planet__strip {
+  position: absolute;
+  left: 0;
+  display: flex;
+  will-change: transform;
+}
+
+.planet__strip img {
+  flex: none;
+  max-width: none;
+  user-select: none;
+}
+
+.planet__strip--lights {
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+/*
+ * LOAD-BEARING: limb darkening + terminator. This, not the texture, is what
+ * makes a translating strip read as a turning sphere (CLAUDE.md §5).
+ * Light comes from the upper left, as in the reference.
+ */
+.planet__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(var(--rgb-lavender), 0.26) 0%, rgba(var(--rgb-lavender), 0.08) 24%, transparent 42%),
+    radial-gradient(circle at 50% 50%, transparent 38%, rgba(var(--rgb-void), 0.22) 56%, rgba(var(--rgb-void), 0.62) 80%, rgba(var(--rgb-void), 0.92) 100%),
+    radial-gradient(circle at 78% 82%, rgba(var(--rgb-void), 0.55) 0%, transparent 55%);
+}
+
+.planet__rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(var(--rgb-lavender), 0.45),
+    inset 10px 10px 40px rgba(var(--rgb-lavender), 0.35),
+    inset 0 0 70px rgba(var(--rgb-violet), 0.55),
+    0 0 60px rgba(var(--rgb-violet), 0.55);
+}
+
+/* — Territory markers (pointer shortcut; the nav is the accessible route) — */
+
+.planet__markers {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: auto;
+}
+
+.marker__dot {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(var(--rgb-void), 0.55);
+  border: 2px solid rgba(var(--rgb-cyan), 0.85);
+  box-shadow: var(--glow-cyan);
+}
+
+.marker__ping {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--rgb-cyan));
+}
+
+.marker__label {
+  position: absolute;
+  left: 14px;
+  top: -10px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--rgb-void), 0.7);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.marker--active .marker__label,
+.marker:hover .marker__label {
+  opacity: 1;
+}
+
+.marker--active .marker__dot {
+  background: rgb(var(--rgb-cyan));
+}
+
+/* — Compact: the planet parks near the top, larger relative to the screen — */
+
+@media (max-width: 1024px) {
+  .stage__anchor {
+    width: min(78vw, 54vh);
+  }
+}
+
+@media (max-width: 640px) {
+  .stage__anchor {
+    width: min(86vw, 44vh);
+  }
+
+  .marker__label {
+    display: none;
+  }
+}

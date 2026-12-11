@@ -1,0 +1,129 @@
+/* ==========================================================================
+   PURPLE PLANET — design tokens
+   --------------------------------------------------------------------------
+   Every colour, space, radius, duration and layer in the project is declared
+   here and nowhere else.
+
+   Colours are RGB *triplets*, not finished colours, so rules read
+   `rgba(var(--rgb-violet), 0.4)`. Nearly everything in this design is
+   translucent — glass panels, hairlines, glows at a dozen opacities — and a
+   wash can only be re-tinted if its channels are a variable.
+
+   Channel roles (purple dominates; cyan and blue are accents ONLY):
+
+     --rgb-void         the page ground behind the space scene. Near-black violet,
+                        not pure black: the planet's halo needs something to
+                        bloom into.
+     --rgb-midnight     the cooler deep-space tone at the edges of the scene.
+     --rgb-deep         deep purple — panel grounds, the dark end of a ramp.
+     --rgb-royal        royal purple — panel frames and quiet borders. Low
+                        contrast against the void: never carries text.
+     --rgb-violet       electric violet — the signal hue. CTAs, active borders,
+                        the dominant light in the composition.
+     --rgb-lavender     lavender — hover states, eyebrow labels, secondary text
+                        accents on dark ground (passes AA at body sizes).
+     --rgb-cyan         neon cyan — active markers, hairline highlights, city
+                        lights. Never a surface fill, never body text.
+     --rgb-blue         electric blue — the cooler accent, same rule as cyan.
+     --rgb-ink          headlines and body copy.
+   ========================================================================== */
+
+:root {
+  /* — Colour channels — */
+  --rgb-void: 12, 4, 26;
+  --rgb-dark-violet: 24, 8, 45;
+  --rgb-midnight: 7, 21, 47;
+  --rgb-deep: 48, 16, 94;
+  --rgb-royal: 87, 33, 140;
+  --rgb-violet: 128, 59, 255;
+  --rgb-lavender: 177, 138, 255;
+  --rgb-cyan: 0, 229, 255;
+  --rgb-blue: 8, 123, 255;
+  --rgb-ink: 245, 247, 255;
+  --rgb-danger: 255, 107, 139;
+  --rgb-success: 94, 234, 196;
+
+  /* — Semantic colours — */
+  --color-bg: rgb(var(--rgb-void));
+  --color-text: rgb(var(--rgb-ink));
+  --color-text-muted: rgba(var(--rgb-ink), 0.74);
+  --color-text-faint: rgba(var(--rgb-ink), 0.56);
+  --color-accent: rgb(var(--rgb-violet));
+  --color-accent-soft: rgb(var(--rgb-lavender));
+  --color-signal: rgb(var(--rgb-cyan));
+  --color-panel: rgba(var(--rgb-dark-violet), 0.62);
+  --color-panel-strong: rgba(var(--rgb-dark-violet), 0.84);
+  --color-border: rgba(var(--rgb-violet), 0.38);
+  --color-border-strong: rgba(var(--rgb-lavender), 0.7);
+  --color-focus: rgb(var(--rgb-cyan));
+
+  --gradient-headline: linear-gradient(90deg, rgb(var(--rgb-violet)) 0%, rgb(var(--rgb-lavender)) 45%, rgb(var(--rgb-cyan)) 100%);
+  --gradient-cta: linear-gradient(135deg, rgb(var(--rgb-violet)) 0%, rgb(var(--rgb-royal)) 100%);
+
+  /* — Typography — two families only (ECC web/performance budget) — */
+  --font-display: 'Orbitron', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-2xl: clamp(1.875rem, 1.3rem + 2.2vw, 2.75rem);
+  --text-hero: clamp(2.5rem, 1.2rem + 5vw, 4.75rem);
+
+  --tracking-label: 0.16em;
+  --tracking-display: 0.02em;
+  --leading-tight: 1.08;
+  --leading-body: 1.6;
+
+  /* — Space (4px base) — */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3.5rem);
+  --nav-height: 4.5rem;
+  --content-width: min(40rem, 46vw);
+  --content-width-wide: min(62rem, 64vw);
+
+  /* — Radius: a scale. Nested radius = outer − padding (concentric). — */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  /* Chamfered panel corners, echoing the reference's cut-corner cards. */
+  --chamfer: 14px;
+
+  /* — Elevation & glow (glow decorates; it is never the only affordance) — */
+  --shadow-panel: 0 1px 0 rgba(var(--rgb-lavender), 0.08) inset, 0 18px 50px rgba(0, 0, 0, 0.45);
+  --glow-violet: 0 0 24px rgba(var(--rgb-violet), 0.45);
+  --glow-cyan: 0 0 12px rgba(var(--rgb-cyan), 0.7);
+  --blur-glass: 14px;
+
+  /* — Touch targets — */
+  --target-min: 2.75rem; /* 44px */
+
+  /* — CSS transition timing (Motion presets live in animations/transitionPresets.ts) — */
+  --duration-fast: 160ms;
+  --duration-normal: 280ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* — Layers — */
+  --z-space: 0;
+  --z-planet: 1;
+  --z-content: 2;
+  --z-hud: 20;
+  --z-nav: 30;
+  --z-skip: 50;
+}

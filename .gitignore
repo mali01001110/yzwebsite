@@ -21,3 +21,13 @@ node_modules/
 .vscode/
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*
+
+# Local-only Claude Code skill bundle (everything-claude-code, ~120 MB)
+ECC/
+
+# Raw Spline AI exports (multi-MB PNGs). The optimised WebP output in
+# frontend/public/assets is what ships; see docs/art-prompts.md to regenerate.
+frontend/assets-src/

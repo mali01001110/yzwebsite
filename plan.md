@@ -1,0 +1,157 @@
+# plan.md: PURPLE PLANET frontend rebuild
+
+Living project document. Tick boxes as phases complete. Rules agents must follow
+live in [`CLAUDE.md`](CLAUDE.md); this file records *what* is being built and
+*where it stands*.
+
+- **Branch:** `purple-planet`, cut from `main`. The previous GSAP attempt was
+  stashed as `wip: gsap 2d planet attempt`.
+- **Visual reference:** `Cosmic Portfolio Landing Page.png`, at the repo root.
+- **Stack:** React 19, TypeScript and Vite 8. Animation is Motion for React
+  (`motion/react`). Rendering is strictly 2D.
+- **Backend:** Django, unchanged by this work.
+
+---
+
+## 1. Concept
+
+Visitors explore one enormous purple alien planet. Scrolling turns the planet
+to bring one of seven geographical **territories** into view, and each
+territory is one portfolio section. The planet is the visual identity, the
+map, and the navigation all at once. There is no moon (the owner removed it). The
+background is stars and purple nebulae. **There is no sun.**
+
+### Territory table
+
+| # | Territory | Section anchor | Content | Geography / landmark | Folded-in extras |
+|---|---|---|---|---|---|
+| 01 | ORIGIN | `#origin` | Home / hero | Illuminated purple coastal city, oceans | — |
+| 02 | NEXUS | `#nexus` | About | Purple mountain ranges, lit valleys, rock formations | Resume, Cover Letter |
+| 03 | CYBERIA | `#cyberia` | Technical skills | Tech metropolis, skyscrapers, comm towers | — |
+| 04 | PROJECTIA | `#projectia` | Projects | Illuminated purple metropolitan districts | — |
+| 05 | NEXORA | `#nexora` | Experience | Industrial region, towers, lit facilities | — |
+| 06 | ARCHIVIA | `#archivia` | Certifications | Crystalline purple highlands | Education |
+| 07 | CONTACTUS | `#contactus` | Contact | Remote coastal communication station | Social links |
+
+### Longitude table (artwork ↔ data contract)
+
+The panorama is 2:1 equirectangular, east-positive, with 0° at its left edge.
+Each `TERRITORIES[].longitude` must sit on that territory's landmark in
+`public/assets/planet/surface-2048.webp`. The values started evenly spaced at
+360°/7, scaled by the 6% seam cross-fade, and were checked by eye with
+markers drawn on the processed panorama. **Re-check them whenever the
+panorama is regenerated.**
+
+| Territory | Longitude | Latitude | Verified against artwork |
+|---|---|---|---|
+| ORIGIN | 2° | 14° | [x] mountainous coast |
+| NEXUS | 54.7° | −28° | [x] volcanic range |
+| CYBERIA | 109.4° | 8° | [x] lit metropolis |
+| PROJECTIA | 164.1° | −12° | [x] city districts |
+| NEXORA | 218.8° | 34° | [x] northern industrial land |
+| ARCHIVIA | 273.5° | −40° | [x] southern highlands |
+| CONTACTUS | 328.3° | 22° | [x] coastal region |
+
+---
+
+## 2. Key decisions
+
+- **Planet technique.** One seamless equirectangular panorama sits in a circular
+  mask and moves with `translateX`, as a strip holding two copies of the tile.
+  A static shading layer (terminator plus limb darkening) turns that motion
+  into the look of a turning globe. The lights and clouds layers move in step
+  with it. The 7 landmark close-ups crossfade in the territory card, which
+  supplies the brief's "coordinated views". There is no `rotateY` and no 3D.
+  See ADR 0002 and ADR 0003.
+- **Scroll to rotation.** `useScroll` feeds `useTransform(scrollY,
+  sectionOffsets, longitudes)` and then `useSpring`. Scroll is the only thing
+  that sets rotation. Navigation clicks only scroll.
+- **Images.** Spline AI generates and edits all artwork. Its WebGL runtime is
+  never shipped. Framer is used for the UI design references only, because the
+  Framer MCP has no image-generation API.
+- **Content.** The site has 7 nav items. The extra sections (Resume, Cover
+  Letter, Education, Social) are folded into territories, as in the table
+  above.
+- **Fonts.** Orbitron for display, Inter for body and UI. Two families only.
+
+---
+
+## 3. Content sources (never invent)
+
+| Data | Source |
+|---|---|
+| Hero copy | The brief: "Building Digital Worlds." / "Full-Stack Web Developer & IT Professional." / intro / CTAs |
+| About | Existing About lines and profile rows (old `pages/AboutMe.jsx`) |
+| Resume / Cover letter | `src/assets/resume.jpg`, existing cover-letter text |
+| Skills | The brief's lists (authoritative), plus real extras from the old `pages/Skills.jsx` |
+| Projects | The 9 existing projects (old `pages/MyProjects.jsx`). No live URLs on record |
+| Experience | **Software Developer + IT Technician, Artworks International, Dec 2026 – Present** (supplied by the user) |
+| Certifications | CS50x, CS50P (Harvard Online, 2026), CNFDI Information Security Certificate (2024) |
+| Education | Baccalaureate, CSM Cocody 2007; Undergraduate Degree in Law, UA 2010 |
+| Contact | Email, phone, WhatsApp, LinkedIn, GitHub, Facebook, Instagram, TikTok, YouTube (old `data/social.js`, `pages/Contact.jsx`) |
+| Contact API | `POST /api/contact/` `{name,email,message}`. Limits 80/120/2000. Returns 201 `{detail}`. Throttled to 10/h |
+
+---
+
+## 4. Asset manifest (`frontend/public/assets/`)
+
+| File | Method (Spline AI) | Status |
+|---|---|---|
+| `planet/surface-2048.webp` (+ `-1024`) | edit of the procedural map (text-to-image produced Earth twice) | [x] |
+| `planet/lights-2048.webp` | extracted from the surface by the optimiser (cyan pixels) | [x] |
+| `planet/clouds` | dropped: clouds are painted into the surface | n/a |
+| `moon/*` | generated and made pearly and shiny, then **removed from the site** at the owner's request | removed |
+| `nebula/nebula-a.webp`, `nebula-b.webp` (+ `-sm`) | generated | [x] |
+| `territories/<id>.webp` ×7 (+ `-sm`) | generated. NEXORA is cropped from a review render and needs a full-resolution re-export | [x] |
+| `projects/<slug>.webp` ×9 | generated in Spline but **not exported yet** (daily quota). Cards fall back to the PROJECTIA art | [ ] |
+
+All prompts are recorded in `docs/art-prompts.md`. Images are processed by
+`frontend/scripts/optimize-assets.mjs`, which converts to WebP, fixes the
+panorama seam, and writes the size manifest.
+
+---
+
+## 5. Phase checklist
+
+- [x] **0.** Create `plan.md` and `CLAUDE.md`; reduce `agent.md` to a pointer
+- [x] **1.** Stash the WIP, create branch `purple-planet` from `main`, ignore `ECC/`, set up dependencies, TS, ESLint and Vitest
+- [x] **2.** Capability spike. The Spline generation, edit and export path works (see `docs/art-prompts.md`). Framer project created
+- [x] **3.** Framer design-reference board: tokens, text styles, components, territory atlas. The image tiles render empty in Framer's screenshot API; check them in the editor
+- [x] **4.** Artwork generation, optimisation, longitude verification. Project covers still to export
+- [x] **5.** Design system and architecture (tokens, presets, data, i18n port)
+- [x] **6.** Space environment and planet (stars, nebula, planet layers, scroll→rotation, markers)
+- [x] **7.** The seven territory sections with real content
+- [x] **8.** Navigation (top bar, dot rail, docked territory card, mobile pill nav and sheet)
+- [x] **9.** Responsive: desktop, tablet and mobile checked with headless-Chrome screenshots
+- [x] **10.** Tests (219 passing), ADR 0003, README, build, commit
+- [ ] **11.** Final polish once the project covers are exported
+
+## 6. Definition of done
+
+- `npm run typecheck && npm run lint && npm test && npm run build` all pass.
+- `dist/` has no Spline or WASM chunks.
+- No console errors.
+- Scrolling turns **one continuous** purple planet through all 7 territories, and the nav and dot rail stay in sync.
+- The contact form works against Django: success, validation and throttle states.
+- Reduced motion, keyboard-only use and the 375 / 768 / 1440 layouts all work.
+- There is no sun and no moon. Purple dominates.
+
+## 7. Open items
+
+- [ ] **Project covers**: export the 9 covers from the Spline frame *Project covers sheet* once the daily MCP quota resets, then run `npm run assets`.
+- [ ] **NEXORA landmark**: re-export it at full resolution. The current file is a 768px crop.
+- [ ] **Orange Côte d'Ivoire** role: the brief mentions it, but the owner hasn't confirmed it. It stays out of the site until confirmed. A TODO lives in `experience.ts`.
+- [ ] **Favicon / brand mark**: ask before replacing the current "Smartone Metaware" quill.
+- [ ] **Framer board images**: the reference and atlas image tiles render empty in Framer's screenshot API. Check them in the editor.
+- [ ] Nothing is pushed, deployed, or published (including the Framer project) without explicit authorization.
+
+## 8. Owner changes during the build
+
+- Experience: Software Developer + IT Technician at Artworks International, Dec 2026 – present.
+- Skills:
+  - Backend: removed Flask, C and FastAPI.
+  - Frontend: added React Native.
+  - Databases: added Supabase.
+  - Additional: added Framer, Figma, Claude, ChatGPT, Zsh, Expo, Android Studio, MCP Servers, WSL2 and Virtualisation (the last two moved from IT Support); removed the IT Support item; moved Networking and Cybersecurity to IT Support; removed Computer Networking; added PC Assembly and Hardware Maintenance to IT Support.
+- Social: TikTok is now @mali01001110 and Instagram is now mali01001110.
+- Moon: first made pearly white and shiny, then removed entirely.

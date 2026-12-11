@@ -1,1113 +1,538 @@
 /* ==========================================================================
-   Sections — landing terminal, section shells and the nine content layouts
-   --------------------------------------------------------------------------
-   Each section below the hero is built on a different primitive taken from the
-   reference posters (log dump, limits list, execute rows, verification cards,
-   dossier, transmission, channel list, choice panel) so no
-   two read as the same card grid.
+   Territory sections: the scrolling content that floats over the planet.
+   Content keeps to the left of the planet and clear of the right-hand HUD.
    ========================================================================== */
 
-.section {
-  position: relative;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  /* Generous top padding is what separates one section from the previous
-     one's content; sections carry no bottom padding of their own. Fluid
-     rather than stepped, so the page keeps the same proportions on a laptop
-     as on a phone instead of snapping at one breakpoint. */
-  padding: var(--section-gap) var(--gutter) 0;
+:root {
+  /* Room reserved on the right for the territory card + dot rail. */
+  --hud-right: calc(15.5rem + var(--target-min) + var(--gutter) * 2 + var(--space-6));
 }
 
-/* Seam between sections, floated in the empty band above each heading. The
-   gap alone already separates them; this states the separation, which is what
-   turns a long scroll into a document with parts. Drawn as a gradient so it
-   fades out at both ends rather than butting into the page edge. */
-.section::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--section-gap) * 0.44);
-  left: var(--gutter);
-  right: var(--gutter);
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(var(--rgb-structure), 0.9) 14%,
-    rgba(var(--rgb-structure), 0.9) 86%,
-    transparent
-  );
-}
-
-.section__head {
-  position: relative;
-  margin-bottom: var(--space-10);
-}
-
-/* Oversized ghost numeral, as the posters set behind their titles */
-.section__numeral {
-  position: absolute;
-  top: -0.75rem;
-  right: 0;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(var(--rgb-structure), 0.65);
-  font-size: var(--numeral-size);
-  font-weight: 800;
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
-}
-
-.section__index {
-  position: relative;
-  display: inline-block;
-  margin-bottom: var(--space-3);
-  padding: var(--space-1) 0.625rem;
-  border: var(--line-blood);
-  background: rgba(var(--rgb-structure), 0.16);
-  color: var(--text-log);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-}
-
-.section__title {
-  position: relative;
-  font-size: var(--fs-title);
-  font-weight: 800;
-  color: var(--color-white);
-  letter-spacing: -0.01em;
-}
-
-.section__rule {
-  position: relative;
-  height: 1px;
-  margin: 1rem 0 0.875rem;
-  background: linear-gradient(90deg, var(--color-red), var(--color-blood) 40%, transparent);
-}
-
-.section__rule::after {
-  content: '';
-  position: absolute;
-  top: -3px;
-  left: 0;
-  width: 56px;
-  height: 7px;
-  background-image: repeating-linear-gradient(45deg, var(--color-red) 0 4px, transparent 4px 8px);
-}
-
-/* Caption line under the rule: what the section is on the left, where it sits
-   in the sequence on the right. The right-hand readout is the reason this is a
-   row rather than a lone subtitle — it gives the rule two ends to terminate
-   against, and tells a visitor how much of the dossier is left. */
-.section__meta {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.section__subtitle {
-  color: var(--text-dim);
-  font-size: var(--fs-caption);
-  letter-spacing: var(--tracking-mid);
-  text-transform: uppercase;
-}
-
-.section__progress {
-  flex: none;
-  /* Holds the readout against the right edge even when a section head omits
-     its subtitle and space-between has nothing to push against. */
-  margin-left: auto;
-  color: rgba(var(--rgb-accent), 0.5);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-mid);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-@media (max-width: 560px) {
-  .section__progress {
-    display: none;
+@media (max-width: 1279px) {
+  :root {
+    --hud-right: calc(var(--target-min) + var(--gutter) * 1.4);
   }
 }
 
-.prose {
-  max-width: var(--measure);
-  margin-bottom: var(--space-8);
-  color: var(--text-muted);
-  font-size: var(--fs-body);
-  line-height: 1.8;
+@media (max-width: 1024px) {
+  :root {
+    --hud-right: var(--gutter);
+  }
 }
 
-/* ==========================================================================
-   Landing terminal (hero) — unchanged
-   ========================================================================== */
+.territories {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.territories:focus {
+  outline: none;
+}
+
+.territory {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100dvh;
+  padding: calc(var(--nav-height) + var(--space-12)) var(--hud-right) var(--space-16) var(--gutter);
+  scroll-margin-top: 0;
+}
+
+.territory__content {
+  width: 100%;
+  max-width: var(--content-width);
+}
+
+.territory__content--wide {
+  max-width: var(--content-width-wide);
+}
+
+.territory__header {
+  margin-bottom: var(--space-8);
+}
+
+.territory__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  color: rgb(var(--rgb-lavender));
+}
+
+.territory__code {
+  padding: 2px var(--space-2);
+  border: 1px solid rgba(var(--rgb-cyan), 0.6);
+  border-radius: var(--radius-sm);
+  color: rgb(var(--rgb-cyan));
+  font-variant-numeric: tabular-nums;
+}
+
+.territory__eyebrow-sep {
+  width: 1.5rem;
+  height: 1px;
+  background: rgba(var(--rgb-lavender), 0.6);
+}
+
+.territory__eyebrow-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.territory__title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+}
+
+.territory__intro {
+  max-width: 38rem;
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+
+/* — ORIGIN hero — */
+
+.territory--origin {
+  padding-right: var(--gutter);
+}
 
 .hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: calc(100svh - var(--header-height) - var(--rail-height));
-  max-width: var(--content-max);
-  margin: 0 auto;
-  /* Top padding must clear the full height of the ghost numeral sitting above
-     the window, plus its gap. The numeral scales with 11vw, so the clearance
-     scales with it rather than stepping at a breakpoint. */
-  padding: clamp(7rem, 13vw, 9rem) var(--gutter) var(--space-16);
-}
-
-.hero__inner {
-  position: relative;
-  width: 100%;
-}
-
-/* Matches the ghost numeral every other section head carries. Anchored to the
-   window rather than the section: the hero centres its content vertically, so
-   pinning this to the section top would drift away from the window as the
-   viewport grows taller. */
-.hero__numeral {
-  position: absolute;
-  bottom: calc(100% + 0.25rem);
-  right: 0;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(var(--rgb-structure), 0.65);
-  font-size: var(--numeral-size);
-  font-weight: 800;
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
-}
-
-.hero__window {
-  position: relative;
-  isolation: isolate;
-  border: 1px solid var(--color-blood);
-  background: rgba(var(--rgb-canvas), 0.7);
-  box-shadow: inset 0 0 80px rgba(var(--rgb-structure), 0.22), 0 0 60px rgba(var(--rgb-structure), 0.18);
-}
-
-.hero__window-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.5rem 0.875rem;
-  background: rgba(var(--rgb-structure), 0.35);
-  border-bottom: 1px solid var(--color-blood);
-  color: var(--color-white);
-  font-size: var(--fs-label);
-  font-weight: 700;
-  letter-spacing: var(--tracking-mid);
-  text-transform: uppercase;
-}
-
-.hero__window-title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.hero__window-tag {
-  color: var(--color-red);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.hero__window-glyphs {
-  display: flex;
-  gap: 0.875rem;
-  color: var(--color-red);
-  font-size: var(--fs-caption);
-  line-height: 1;
-}
-
-@media (max-width: 560px) {
-  .hero__window-tag {
-    display: none;
-  }
-}
-
-.hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 2rem;
-  padding: 2rem 1.75rem;
-}
-
-.hero__main {
-  min-width: 0;
+  max-width: min(36rem, 40vw);
 }
 
 .hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  margin-bottom: 1.25rem;
-  padding: 0.3125rem 0.75rem;
-  border: var(--line-blood);
-  background: rgba(var(--rgb-structure), 0.18);
-  color: var(--text-log);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  font-size: var(--fs-hero);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  color: var(--color-white);
-}
-
-.hero__subtitle {
-  margin-top: 0.875rem;
-  color: var(--text-log);
-  font-size: clamp(0.8125rem, 2.4vw, 1.0625rem);
+  margin-bottom: var(--space-4);
+  color: rgb(var(--rgb-lavender));
+  font-size: var(--text-md);
   font-weight: 500;
-  letter-spacing: var(--tracking-mid);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.hero__summary {
-  max-width: 56ch;
-  margin-top: 1.25rem;
-  color: var(--text-muted);
-  font-size: var(--fs-body);
-  line-height: 1.8;
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: var(--tracking-display);
 }
 
-.hero__log {
-  margin-top: 1.5rem;
-  padding-left: 0.875rem;
-  border-left: 2px solid var(--color-blood);
+.hero__line {
+  display: block;
 }
 
-.hero__log-line {
-  color: var(--text-dim);
-  font-size: var(--fs-caption);
-  letter-spacing: var(--tracking-tight);
+.hero__accent {
+  background: var(--gradient-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.hero__log-line::before {
-  content: '> ';
-  color: var(--color-red);
+.hero__role {
+  margin-top: var(--space-5);
+  font-size: var(--text-lg);
+  font-weight: 600;
 }
 
-.hero__log-line:last-child::after {
-  content: '_';
-  animation: caret-blink 1s steps(2) infinite;
-}
-
-@keyframes caret-blink {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  51%,
-  100% {
-    opacity: 0;
-  }
+.hero__intro {
+  max-width: 30rem;
+  margin-top: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.875rem;
-  margin-top: 2rem;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
 }
 
-.hero__stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  margin-top: 2.25rem;
-  background: var(--color-blood);
-  border: 1px solid var(--color-blood);
+.scroll-cue {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--space-8);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--target-min);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
-.hero__stat {
+.scroll-cue:hover {
+  color: var(--color-text);
+}
+
+.scroll-cue__chevron {
+  display: inline-flex;
+}
+
+.status-badge {
+  position: absolute;
+  right: calc(var(--gutter) + var(--target-min));
+  bottom: var(--space-8);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-panel);
+}
+
+.status-badge__pulse {
   position: relative;
-  padding: 0.875rem var(--space-3);
-  background: var(--color-void);
-  transition: background-color var(--speed-mid) var(--ease-hud);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--rgb-cyan));
 }
 
-/* Lit top edge on hover, so the four cells read as switchable readouts rather
-   than as a static table. */
-.hero__stat::before {
+.status-badge__pulse::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--color-red);
-  box-shadow: var(--glow-red-sm);
-  transform: scaleX(0);
-  transition: transform var(--speed-mid) var(--ease-hud);
+  inset: 3px;
+  border-radius: 50%;
+  background: rgb(var(--rgb-cyan));
+  box-shadow: var(--glow-cyan);
 }
 
-.hero__stat:hover {
-  background: rgba(var(--rgb-structure), 0.3);
-}
-
-.hero__stat:hover::before {
-  transform: scaleX(1);
-}
-
-.hero__stat-value {
-  color: var(--color-white);
-  font-size: var(--fs-readout);
-  font-weight: 800;
-  letter-spacing: var(--tracking-tight);
-}
-
-.hero__stat-label {
-  margin-top: 0.25rem;
-  color: var(--text-dim);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-mid);
-  text-transform: uppercase;
-}
-
-.hero__side {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 0;
-}
-
-.hero__module {
-  padding: var(--space-4) 0.875rem;
-  border: var(--line-blood);
-  background: rgba(var(--rgb-structure), 0.07);
-}
-
-/* The telemetry column is shorter than the column of copy beside it, and the
-   leftover height used to pool as dead space under the last panel. Handing it
-   to the diagnostics module instead squares the bottom of the two columns and
-   gives the dials room to sit on the centre of what they are measuring. */
-.hero__module--fill {
-  display: flex;
-  flex-direction: column;
-}
-
-.hero__gauges {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-content: center;
-  gap: var(--space-3);
-}
-
-@media (min-width: 901px) {
-  .hero__module--fill {
-    flex: 1;
-  }
-
-  .hero__module--fill .hero__gauges {
-    flex: 1;
-  }
-}
-
-.hero__scroll {
+.status-badge__pulse::before {
+  content: '';
   position: absolute;
-  left: 50%;
-  bottom: 1rem;
-  transform: translateX(-50%);
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--rgb-cyan));
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+.status-badge__text {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  color: var(--text-dim);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-wide);
+  line-height: 1.25;
+}
+
+.status-badge__label {
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  animation: scroll-bob 2.4s var(--ease-hud) infinite;
+  color: var(--color-text-faint);
 }
 
-.hero__scroll:hover {
-  color: var(--color-white);
-  text-shadow: none;
+.status-badge__value {
+  font-weight: 600;
 }
 
-@keyframes scroll-bob {
-  0%,
-  100% {
-    transform: translate(-50%, 0);
-  }
-  50% {
-    transform: translate(-50%, 6px);
-  }
-}
+/* — NEXUS — */
 
-@media (max-width: 900px) {
-  .hero__grid {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 1.5rem 1.125rem;
-  }
-
-  .hero__stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hero__scroll {
-    display: none;
-  }
-}
-
-/* ==========================================================================
-   01 — About: log dump + information readout
-   ========================================================================== */
-
-.about {
+.panel-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
-.about__side {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.panel--wide {
+  grid-column: 1 / -1;
 }
 
-.about__meter {
-  padding: 0.875rem;
-  border: 1px solid var(--color-blood);
-  background: rgba(var(--rgb-structure), 0.06);
-}
-
-/* ==========================================================================
-   02 — Skills: "limits found" module lists
-   ========================================================================== */
+/* — CYBERIA — */
 
 .skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.skills__head {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-bottom: 0.75rem;
-  margin-bottom: 0.875rem;
-  border-bottom: 1px solid rgba(var(--rgb-accent), 0.18);
+  flex-direction: column;
+  gap: var(--space-5);
 }
 
-.skills__glyph {
+.skills__panel:focus-visible {
+  outline-offset: 6px;
+}
+
+.skills__description {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: var(--space-3);
+}
+
+/* — PROJECTIA — */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  gap: var(--space-5);
+}
+
+.projects__more {
+  display: flex;
+  margin-top: var(--space-8);
+}
+
+/* — NEXORA — */
+
+.timeline {
+  position: relative;
+  padding-left: var(--space-12);
+}
+
+.timeline__spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--space-5) - 1px);
+  width: 2px;
+  height: 100%;
+  overflow: visible;
+}
+
+.timeline__spine-track,
+.timeline__spine-line {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.timeline__spine-track {
+  stroke: rgba(var(--rgb-violet), 0.25);
+}
+
+.timeline__spine-line {
+  stroke: rgb(var(--rgb-cyan));
+}
+
+.timeline__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__node {
+  position: absolute;
+  top: var(--space-6);
+  left: calc(-1 * var(--space-12) + var(--space-5) - 1.125rem);
   display: grid;
   place-items: center;
-  flex-shrink: 0;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid var(--color-blood);
-  background: rgba(var(--rgb-structure), 0.2);
-  color: var(--color-red);
+  border-radius: 50%;
+  border: 2px solid rgb(var(--rgb-violet));
+  background: rgb(var(--rgb-void));
+  color: rgb(var(--rgb-lavender));
 }
 
-.skills__title {
-  font-size: var(--fs-data);
-  font-weight: 700;
-  letter-spacing: var(--tracking-mid);
-  color: var(--color-white);
+.timeline__node.is-current {
+  border-color: rgb(var(--rgb-cyan));
+  box-shadow: var(--glow-cyan);
+  color: rgb(var(--rgb-cyan));
 }
 
-.skills__rows {
+.timeline__period {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-/* ==========================================================================
-   03 — Projects: execute rows
-   ========================================================================== */
-
-.deploys {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.deploy {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-5);
   align-items: center;
-  padding: var(--space-4);
-  border: 1px solid rgba(var(--rgb-structure), 0.65);
-  background: rgba(var(--rgb-structure), 0.05);
-  transition: background-color var(--speed-mid) var(--ease-hud);
+  gap: var(--space-3);
+  color: rgb(var(--rgb-lavender));
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
-.deploy:hover {
-  background: rgba(var(--rgb-structure), 0.14);
-}
-
-.deploy__glyph {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 1px solid var(--color-blood);
-  background: rgba(var(--rgb-structure), 0.15);
-  color: var(--color-red);
-}
-
-/* Without this the long project description refuses to wrap inside the grid
-   track and pushes the OPEN control off the row. */
-.deploy__body {
-  min-width: 0;
-}
-
-.deploy__id {
-  color: var(--text-dim);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-mid);
+.timeline__now {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(var(--rgb-cyan), 0.6);
+  color: rgb(var(--rgb-cyan));
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
-.deploy__name {
-  margin: 0.3125rem 0;
-  font-size: var(--fs-strong);
-  color: var(--color-white);
-}
-
-.deploy__description {
-  margin-bottom: 0.75rem;
-  color: var(--text-muted);
-  font-size: var(--fs-data);
-}
-
-.deploy__action {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 0.3125rem;
-  width: 5.5rem;
-  height: 5.5rem;
-  border: 1px solid var(--color-red);
-  color: var(--color-red);
-  font-size: var(--fs-micro);
+.timeline__role {
+  margin-top: var(--space-2);
+  font-size: var(--text-lg);
   font-weight: 700;
-  letter-spacing: var(--tracking-mid);
-  box-shadow: inset 0 0 24px rgba(var(--rgb-structure), 0.35);
-  transition: background-color var(--speed-fast) linear, box-shadow var(--speed-mid) var(--ease-hud);
 }
 
-.deploy__action:hover {
-  background: rgba(var(--rgb-structure), 0.45);
-  color: var(--color-white);
-  box-shadow: var(--glow-red-md), inset 0 0 30px rgba(var(--rgb-structure), 0.5);
-  text-shadow: none;
+.timeline__company {
+  margin: var(--space-1) 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-weight: 500;
 }
 
-@media (max-width: 720px) {
-  .deploy {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
+/* — ARCHIVIA — */
 
-  .deploy__action {
-    grid-column: 1 / -1;
-    width: 100%;
-    height: 3.25rem;
-    grid-auto-flow: column;
-  }
+.credential-group + .credential-group {
+  margin-top: var(--space-10);
 }
 
-/* ==========================================================================
-   04 + 05 — Education and Certifications: verification cards
-   Both sections render the same CredentialCard, so the scans get a full-width
-   viewport rather than a narrow thumbnail column.
-   ========================================================================== */
-
-.credentials {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  gap: 1.25rem;
-}
-
-.credential {
+.credential-group__title {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: 1.125rem;
-  border: 1px solid var(--color-blood);
-  background: rgba(var(--rgb-canvas), 0.7);
-}
-
-.credential__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.credential__ident {
-  min-width: 0;
-}
-
-.credential__code {
-  color: var(--text-log);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-wide);
-}
-
-/* Titles run to one or two lines depending on the credential. Reserving two
-   lines for all of them keeps the verification dial, the scan below it and
-   every card's facts on the same baseline across the row — without it the
-   cards in a pair sit visibly out of step. */
-.credential__title {
-  margin-top: 0.375rem;
-  min-height: 2.8em;
-  font-size: var(--fs-body);
-  line-height: 1.4;
-  color: var(--color-white);
-}
-
-/* Absorbs the leftover height so the facts and the integrity meter sit on the
-   floor of every card rather than wherever the description happens to end. */
-.credential__description {
-  flex: 1;
-  color: var(--text-muted);
-  font-size: var(--fs-data);
-}
-
-.credential__facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.credential__fact dt {
-  color: var(--text-dim);
-  font-size: var(--fs-key);
-  letter-spacing: var(--tracking-mid);
-  text-transform: uppercase;
-}
-
-.credential__fact dd {
-  margin-top: 0.1875rem;
-  color: var(--color-white);
-  font-size: var(--fs-caption);
-}
-
-/* ==========================================================================
-   06 — Resume: dossier viewport
-   ========================================================================== */
-
-.dossier {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-
-/* Bezel around the scan. The thumbnail is a photograph of a document, and
-   without a holder around it, it reads as an image dropped into the panel
-   rather than as a record mounted in a viewer. */
-.dossier__viewport {
-  padding: var(--space-2);
-  border: 1px solid rgba(var(--rgb-structure), 0.6);
-  background: rgba(var(--rgb-structure), 0.06);
-}
-
-.dossier__side {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.dossier__note {
-  color: var(--text-muted);
-  font-size: var(--fs-data);
-  line-height: 1.75;
-}
-
-@media (max-width: 760px) {
-  .dossier {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ==========================================================================
-   07 — Cover letter: transmission log
-   ========================================================================== */
-
-/* The letter is the one long-form read on the page, so its numbered log gets
-   a real editor gutter: fixed-width right-aligned line numbers behind a rule,
-   and a measure that keeps the paragraphs readable inside a full-width panel. */
-.log-box--letter .log-box__lines {
-  max-width: 82ch;
-}
-
-.log-box--letter .log-box__num {
-  width: 1.75rem;
-  padding-right: var(--space-2);
-  border-right: 1px solid rgba(var(--rgb-accent), 0.2);
-  text-align: right;
-}
-
-.log-box--letter .log-box__text {
-  flex: 1;
-  min-width: 0;
-}
-
-.transmission {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px dashed rgba(var(--rgb-accent), 0.35);
-}
-
-.transmission__status {
-  color: var(--text-log);
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-mid);
-  text-transform: uppercase;
-}
-
-/* ==========================================================================
-   08 — Social: channel list
-   ========================================================================== */
-
-.channels {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-}
-
-/* ==========================================================================
-   09 — Contact: choice panel + transmit
-   ========================================================================== */
-
-/* Stretched rather than top-aligned: the two panels are a matched pair, and
-   the channels column now carries enough content to fill the height the form
-   sets. The meter is what takes up any slack (see below). */
-.contact {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  gap: var(--space-5);
-  align-items: stretch;
-}
-
-/* Both panels run as column flex so a stretched frame keeps its hazard strip
-   on the floor of the window rather than stranded halfway up it. Each panel
-   then names what absorbs the slack: the meter for the channels, the message
-   box for the form. */
-.contact__channels-window,
-.contact__form-window,
-.contact__channels-window .hud-window__body,
-.contact__form-window .hud-window__body {
-  display: flex;
-  flex-direction: column;
-}
-
-.contact__channels-window .hud-window__body,
-.contact__form-window .hud-window__body {
-  flex: 1;
-}
-
-.transmit {
-  flex: 1;
-}
-
-/* `auto` rather than a fixed gap: it absorbs the height difference between the
-   two panels and parks the meter on the floor of the frame, which is where
-   every other meter in the HUD sits. */
-.channel-options {
-  display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: var(--space-3);
   margin-bottom: var(--space-4);
-}
-
-.contact__availability {
-  margin-bottom: auto;
-}
-
-.channel-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.875rem;
-  border: 1px solid rgba(var(--rgb-structure), 0.65);
-  background: rgba(var(--rgb-structure), 0.06);
-  transition: background-color var(--speed-fast) linear, border-color var(--speed-fast) linear;
-}
-
-.channel-option:hover {
-  background: rgba(var(--rgb-structure), 0.28);
-  border-color: var(--color-red);
-  text-shadow: none;
-}
-
-.channel-option__label {
-  display: block;
-  color: var(--color-red);
-  font-size: var(--fs-data);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
   font-weight: 700;
-  letter-spacing: var(--tracking-mid);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
+  color: rgb(var(--rgb-lavender));
 }
 
-.channel-option__value {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--color-white);
-  font-size: var(--fs-caption);
-}
-
-.channel-option__box {
+.credential-grid {
   display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid var(--color-red);
-  color: var(--color-red);
-  box-shadow: inset 0 0 20px rgba(var(--rgb-structure), 0.35);
-}
-
-.transmit {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: var(--space-4);
 }
 
-/* Spare height goes into the message box. A taller textarea is the one place
-   on this form where extra room is worth something to the person filling it
-   in. */
-.hud-field--grow {
+/* — CONTACTUS — */
+
+.territory--contactus {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.contact-layout__side {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  gap: var(--space-5);
 }
 
-.hud-field--grow .hud-field__textarea {
-  flex: 1;
-}
-
-.transmit__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.transmit__prompt {
-  color: var(--color-red);
-  font-size: var(--fs-data);
-  font-weight: 700;
-  letter-spacing: var(--tracking-mid);
-  text-transform: uppercase;
-}
-
-/* Success and failure used to render as the same grey caption, which meant
-   the only way to know whether a message had actually been sent was to read
-   it. Each outcome now has its own frame and its own status code. */
-.transmit__note {
+.footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 2.5rem;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid transparent;
-  color: var(--text-dim);
-  font-size: var(--fs-label);
-  line-height: 1.5;
-  text-align: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(var(--rgb-violet), 0.25);
+  color: var(--color-text-faint);
+  font-size: var(--text-xs);
 }
 
-.transmit__note::before {
-  flex: none;
-  font-weight: 700;
-  letter-spacing: var(--tracking-mid);
-}
-
-.transmit__note--ok {
-  border-color: rgba(var(--rgb-accent), 0.55);
-  background: rgba(var(--rgb-structure), 0.18);
-  color: var(--color-white);
-}
-
-.transmit__note--ok::before {
-  content: '[ OK ]';
-  color: var(--color-red);
-}
-
-.transmit__note--error {
-  border-color: var(--color-red-hot);
-  background: rgba(var(--rgb-accent), 0.1);
-  color: var(--color-red-hot);
-}
-
-.transmit__note--error::before {
-  content: '[ !! ]';
-}
-
-@media (max-width: 900px) {
-  .about,
-  .contact {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .transmit__row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ==========================================================================
-   Document scans (shared by credential cards and the dossier)
-   ========================================================================== */
-
-.thumb {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 1px solid var(--color-blood);
-  background: var(--color-void);
-  cursor: pointer;
-  overflow: hidden;
-  transition: border-color var(--speed-fast) linear, box-shadow var(--speed-mid) var(--ease-hud);
-}
-
-.thumb:hover {
-  border-color: var(--color-red);
-  box-shadow: var(--glow-red-md);
-}
-
-.thumb__img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  /* Tints thumbnails into the protocol's signal hue. sepia() lands the image
-     around 35deg (amber); the rotation carries it from there to red at night
-     and to blue by day, so --image-hue-rotate is the only part that changes. */
-  filter: grayscale(1) contrast(var(--image-contrast)) brightness(var(--image-brightness))
-    sepia(0.6) hue-rotate(var(--image-hue-rotate)) saturate(var(--image-saturate));
-  transition: filter var(--speed-mid) var(--ease-hud), transform var(--speed-slow) var(--ease-hud);
-}
-
-.thumb:hover .thumb__img {
-  filter: grayscale(0.2) contrast(1.05) brightness(0.95);
-  transform: scale(1.03);
-}
-
-.thumb__veil {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(var(--rgb-shadow), 0.45) 0px,
-    rgba(var(--rgb-shadow), 0.45) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  box-shadow: inset 0 0 50px rgba(var(--rgb-structure), 0.55);
-}
-
-.thumb__hint {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+.footer__social {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  padding: 0.4375rem;
-  background: rgba(var(--rgb-structure), 0.85);
-  color: var(--color-white);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-mid);
-  text-transform: uppercase;
-  transform: translateY(100%);
-  transition: transform var(--speed-mid) var(--ease-hud);
+  gap: var(--space-1);
 }
 
-.thumb:hover .thumb__hint,
-.thumb:focus-visible .thumb__hint {
-  transform: translateY(0);
-}
-
-/* ==========================================================================
-   Lightbox
-   ========================================================================== */
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-overlay);
+.footer__social a {
   display: grid;
   place-items: center;
-  padding: var(--space-6);
-  background: var(--scrim-overlay);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: fade-in var(--speed-mid) var(--ease-hud);
+  width: var(--target-min);
+  height: var(--target-min);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
+.footer__social a:hover {
+  color: var(--color-text);
+  background: rgba(var(--rgb-violet), 0.2);
+}
+
+/* — Tablet: one column of content over the dimmed planet — */
+
+@media (max-width: 1024px) {
+  :root {
+    --content-width: 100%;
+    --content-width-wide: 100%;
   }
-  to {
-    opacity: 1;
+
+  .territory {
+    align-items: flex-start;
+    padding-top: calc(var(--nav-height) + 22vh);
+    padding-bottom: var(--space-24);
+  }
+
+  .territory--origin {
+    align-items: flex-end;
+    padding-top: calc(var(--nav-height) + 40vh);
+    padding-bottom: calc(var(--space-24) + var(--space-8));
+  }
+
+  .hero {
+    max-width: 40rem;
+  }
+
+  /* A scrim behind the hero copy so it stays legible over the planet. */
+  .territory--origin::before {
+    content: '';
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(var(--rgb-void), 0.82) 35%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .scroll-cue,
+  .status-badge {
+    display: none;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
   }
 }
 
-.lightbox__frame {
-  position: relative;
-  max-width: min(60rem, 100%);
-  max-height: 90svh;
-  padding: 0.75rem;
-  border: 1px solid var(--color-red);
-  background: var(--color-void);
-  box-shadow: var(--glow-blood);
-  overflow: auto;
-}
+@media (max-width: 640px) {
+  .territory {
+    padding-top: calc(var(--nav-height) + 14vh);
+  }
 
-.lightbox__close {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  background: var(--color-blood);
-  border: 1px solid var(--color-red);
-  color: var(--color-white);
-  cursor: pointer;
-  transition: background-color var(--speed-fast) linear;
-}
+  .territory--origin {
+    padding-top: calc(var(--nav-height) + 44vh);
+  }
 
-.lightbox__close:hover {
-  background: var(--color-red);
-}
+  .hero__eyebrow {
+    font-size: var(--text-sm);
+  }
 
-.lightbox__image {
-  width: 100%;
-  height: auto;
-}
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-.lightbox__caption {
-  margin-top: 0.75rem;
-  color: var(--text-dim);
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-mid);
-  text-transform: uppercase;
-  text-align: center;
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs {
+    border-radius: var(--radius-lg);
+  }
+
+  .timeline {
+    padding-left: var(--space-10);
+  }
+
+  .timeline__node {
+    left: calc(-1 * var(--space-10) + var(--space-5) - 1.125rem);
+  }
 }
