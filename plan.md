@@ -155,3 +155,10 @@ panorama seam, and writes the size manifest.
   - Additional: added Framer, Figma, Claude, ChatGPT, Zsh, Expo, Android Studio, MCP Servers, WSL2 and Virtualisation (the last two moved from IT Support); removed the IT Support item; moved Networking and Cybersecurity to IT Support; removed Computer Networking; added PC Assembly to IT Support (Hardware Maintenance added, then removed).
 - Social: TikTok is now @mali01001110 and Instagram is now mali01001110.
 - Moon: first made pearly white and shiny, then removed entirely.
+
+## 9. Verification log
+
+- 2026-12-11: contact form tested end to end against local Django via the Vite proxy. An empty submit flags all fields and focuses Name. A valid submit returned 201, showed the success message and cleared the form.
+- 2026-12-11: reduced motion (emulated). Navigation jumps instantly, aria-current and heading focus move, the hash updates and the planet snaps to the territory.
+- 2026-12-11: headless-Chrome screenshots at 1440 / 820 / 390 px for all territories. No horizontal overflow and no console errors (the analytics beacon only 502s when Django is down).
+- Local-only finding, not fixed (backend scope): the local SQLite database is missing an analytics migration (no such column: analytics_session.import_source). Run python manage.py migrate locally when convenient.
