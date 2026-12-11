@@ -152,6 +152,6 @@ panorama seam, and writes the size manifest.
   - Backend: removed Flask, C and FastAPI.
   - Frontend: added React Native.
   - Databases: added Supabase.
-  - Additional: added Framer, Figma, Claude, ChatGPT, Zsh, Expo, Android Studio, MCP Servers, WSL2 and Virtualisation (the last two moved from IT Support); removed the IT Support item; moved Networking and Cybersecurity to IT Support; removed Computer Networking; added PC Assembly and Hardware Maintenance to IT Support.
+  - Additional: added Framer, Figma, Claude, ChatGPT, Zsh, Expo, Android Studio, MCP Servers, WSL2 and Virtualisation (the last two moved from IT Support); removed the IT Support item; moved Networking and Cybersecurity to IT Support; removed Computer Networking; added PC Assembly to IT Support (Hardware Maintenance added, then removed).
 - Social: TikTok is now @mali01001110 and Instagram is now mali01001110.
 - Moon: first made pearly white and shiny, then removed entirely.

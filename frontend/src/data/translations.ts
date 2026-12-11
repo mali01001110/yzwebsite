@@ -153,7 +153,6 @@ export const TRANSLATIONS: Record<string, string> = {
   Networking: 'Réseaux',
   Cybersecurity: 'Cybersécurité',
   'Computer Maintenance': 'Maintenance informatique',
-  'Hardware Maintenance': 'Maintenance matérielle',
   'PC Assembly': 'Assemblage de PC',
   'Windows 11 Hardening': 'Durcissement de Windows 11',
   'Blue Team Specialist': 'Spécialiste Blue Team',

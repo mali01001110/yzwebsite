@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import {
-  Bot, Brain, Cable, CircuitBoard, Cpu, Handshake, HardDrive, Network, Puzzle, Server, ShieldCheck,
+  Bot, Brain, Cable, CircuitBoard, Cpu, Handshake, Network, Puzzle, Server, ShieldCheck,
   ShieldHalf, Sparkles, TerminalSquare, User, Users, Wrench, Zap,
 } from 'lucide-react'
 import type { SimpleIcon } from 'simple-icons'
@@ -107,7 +107,6 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       { name: 'Networking', glyph: Network },
       { name: 'Cybersecurity', glyph: ShieldCheck },
       { name: 'Computer Maintenance', glyph: Cpu },
-      { name: 'Hardware Maintenance', glyph: HardDrive },
       { name: 'PC Assembly', glyph: CircuitBoard },
       { name: 'Windows 11 Hardening', glyph: ShieldHalf },
       { name: 'Blue Team Specialist', glyph: ShieldCheck },
