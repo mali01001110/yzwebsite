@@ -16,6 +16,27 @@ html {
   background: var(--color-bg);
   color: var(--color-text);
   scroll-padding-top: var(--nav-height);
+  /* The default grey scrollbar breaks "purple dominates"; tint it from tokens. */
+  scrollbar-color: rgb(var(--rgb-violet)) rgb(var(--rgb-void));
+}
+
+/* Older Safari lacks scrollbar-color. Gated so Chromium keeps the standard path,
+   which it ignores ::-webkit-scrollbar for anyway once scrollbar-color is set. */
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 12px;
+    background: rgb(var(--rgb-void));
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: rgb(var(--rgb-violet));
+    border: 3px solid rgb(var(--rgb-void));
+    border-radius: var(--radius-pill);
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--rgb-lavender));
+  }
 }
 
 html.has-modal {
