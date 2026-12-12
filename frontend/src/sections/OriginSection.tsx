@@ -34,9 +34,10 @@ export function OriginSection() {
           {t(HERO.eyebrow)}
         </m.p>
         <m.h1 id={headingDomId('origin')} className="hero__title" tabIndex={-1} variants={item}>
-          <span className="hero__line">{t(HERO.headlineLead)}</span>
+          {/* A proper name, so it skips translate(). The space keeps the accessible name "Yann Zakpa". */}
+          <span className="hero__line">{IDENTITY.givenName}</span>{' '}
           <span className="hero__line">
-            {t(HERO.headlineMid)} <span className="hero__accent">{t(HERO.headlineAccent)}</span>
+            <span className="hero__accent">{IDENTITY.familyName}</span>
           </span>
         </m.h1>
         <m.p className="hero__role" variants={item}>

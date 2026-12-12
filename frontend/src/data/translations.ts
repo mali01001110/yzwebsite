@@ -66,9 +66,6 @@ export const TRANSLATIONS: Record<string, string> = {
 
   // — ORIGIN (hero) —
   '// Welcome to my portfolio': '// Bienvenue sur mon portfolio',
-  Building: 'Bâtir',
-  Digital: 'des mondes',
-  'Worlds.': 'numériques.',
   'Full-Stack Web Developer & IT Professional.': 'Développeur web full-stack et professionnel de l’informatique.',
   'I build digital experiences, develop modern web applications and explore the intersection of software engineering and technology.':
     'Je crée des expériences numériques, développe des applications web modernes et explore la rencontre entre génie logiciel et technologie.',

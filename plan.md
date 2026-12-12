@@ -80,7 +80,7 @@ panorama is regenerated.**
 
 | Data | Source |
 |---|---|
-| Hero copy | The brief: "Building Digital Worlds." / "Full-Stack Web Developer & IT Professional." / intro / CTAs |
+| Hero copy | Headline is the owner's name, "Yann Zakpa" (owner change, replaced "Building Digital Worlds."). The brief: "Full-Stack Web Developer & IT Professional." / intro / CTAs |
 | About | Existing About lines and profile rows (old `pages/AboutMe.jsx`) |
 | Resume / Cover letter | `src/assets/resume.jpg`, existing cover-letter text |
 | Skills | The brief's lists (authoritative), plus real extras from the old `pages/Skills.jsx` |
@@ -155,6 +155,8 @@ panorama seam, and writes the size manifest.
   - Additional: added Framer, Figma, Claude, ChatGPT, Zsh, Expo, Android Studio, MCP Servers, WSL2 and Virtualisation (the last two moved from IT Support); removed the IT Support item; moved Networking and Cybersecurity to IT Support; removed Computer Networking; added PC Assembly to IT Support (Hardware Maintenance added, then removed).
 - Social: TikTok is now @mali01001110 and Instagram is now mali01001110.
 - Moon: first made pearly white and shiny, then removed entirely.
+- Hero headline: "Building Digital Worlds." replaced by "Yann" (white) and "Zakpa" (the gradient accent "Worlds." used).
+- Page scrollbar tinted violet on a void track.
 
 ## 9. Verification log
 

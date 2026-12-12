@@ -6,7 +6,8 @@
  * Nothing is invented — see plan.md §3 before adding to this file.
  */
 export const IDENTITY = {
-  name: 'Yann Zakpa',
+  givenName: 'Yann',
+  familyName: 'Zakpa',
   title: 'Full-Stack Web Developer & IT Professional.',
   location: 'Abidjan, Côte d’Ivoire',
   timezone: 'GMT (UTC+00)',
@@ -14,9 +15,6 @@ export const IDENTITY = {
 
 export const HERO = {
   eyebrow: '// Welcome to my portfolio',
-  headlineLead: 'Building',
-  headlineMid: 'Digital',
-  headlineAccent: 'Worlds.',
   intro:
     'I build digital experiences, develop modern web applications and explore the intersection of software engineering and technology.',
   primaryCta: 'Explore My Universe',
