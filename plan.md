@@ -6,7 +6,7 @@ live in [`CLAUDE.md`](CLAUDE.md); this file records *what* is being built and
 
 - **Branch:** `purple-planet`, cut from `main`. The previous GSAP attempt was
   stashed as `wip: gsap 2d planet attempt`.
-- **Visual reference:** `Cosmic Portfolio Landing Page.png`, at the repo root.
+- **Visual reference:** `Cosmic Portfolio Landing Page.png`, at the repo root (local only, gitignored).
 - **Stack:** React 19, TypeScript and Vite 8. Animation is Motion for React
   (`motion/react`). Rendering is strictly 2D.
 - **Backend:** Django, unchanged by this work.

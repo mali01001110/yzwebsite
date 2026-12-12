@@ -31,3 +31,6 @@ ECC/
 # Raw Spline AI exports (multi-MB PNGs). The optimised WebP output in
 # frontend/public/assets is what ships; see docs/art-prompts.md to regenerate.
 frontend/assets-src/
+
+# Visual reference for the design (plan.md). Kept locally, never published.
+/Cosmic Portfolio Landing Page.png
