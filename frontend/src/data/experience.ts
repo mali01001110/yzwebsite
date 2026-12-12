@@ -3,10 +3,7 @@
  *
  * Only roles the owner has confirmed are listed. Do not add dates,
  * responsibilities or achievements that are not on record (CLAUDE.md §2).
- *
- * TODO(owner): the project brief mentions a Web Developer role at Orange Côte
- * d'Ivoire. It is intentionally absent until its title, dates and duties are
- * confirmed — add it here as a new entry when they are.
+ * The brief's Orange Côte d'Ivoire role is excluded at the owner's request.
  */
 export type ExperienceEntry = {
   id: string

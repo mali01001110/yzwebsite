@@ -140,8 +140,8 @@ panorama seam, and writes the size manifest.
 
 - [x] **Project covers**: exported from the Spline frame *Project covers sheet* (2026-12-12).
 - [x] **NEXORA landmark**: re-exported at full resolution (1264×848 source).
-- [ ] **Orange Côte d'Ivoire** role: the brief mentions it, but the owner hasn't confirmed it. It stays out of the site until confirmed. A TODO lives in `experience.ts`.
-- [ ] **Favicon / brand mark**: ask before replacing the current "Smartone Metaware" quill.
+- [x] **Orange Côte d'Ivoire** role: excluded at the owner's request (2026-12-12).
+- [x] **Favicon / brand mark**: replaced the "Smartone Metaware" quill with the site's own brand mark (`BrandMark.tsx` geometry on a void tile), at the owner's request (2026-12-12).
 - [ ] **Framer board images**: the reference and atlas image tiles render empty in Framer's screenshot API. Check them in the editor.
 - [ ] Nothing is pushed, deployed, or published (including the Framer project) without explicit authorization.
 
@@ -157,6 +157,8 @@ panorama seam, and writes the size manifest.
 - Moon: first made pearly white and shiny, then removed entirely.
 - Hero headline: "Building Digital Worlds." replaced by "Yann" (white) and "Zakpa" (the gradient accent "Worlds." used).
 - Page scrollbar tinted violet on a void track.
+- Favicon: the Smartone Metaware quill replaced by the site's brand mark.
+- Experience: the Orange Côte d'Ivoire role from the brief is excluded.
 
 ## 9. Verification log
 
