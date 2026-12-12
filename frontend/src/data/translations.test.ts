@@ -43,7 +43,7 @@ function dataKeys(): string[] {
       ...category.skills.filter((skill) => skill.glyph).map((skill) => skill.name),
     ]),
     ...PROJECTS.flatMap((project) => [project.tagline, project.description]),
-    ...EXPERIENCE.flatMap((entry) => [entry.role, ...entry.tags]),
+    ...EXPERIENCE.flatMap((entry) => [entry.role, entry.company, entry.period, entry.summary ?? [], ...entry.tags].flat()),
     ...[...CERTIFICATIONS, ...EDUCATION].flatMap((item) => [item.title, item.description]),
     ...[...CONTACT_CHANNELS, ...SOCIAL_PROFILES].flatMap((channel) => channel.description ?? []),
     // Contact form messages, produced by lib/contact.ts and ContactForm.
@@ -61,7 +61,20 @@ function dataKeys(): string[] {
 }
 
 /** Identical in both languages: names, codes, brands. */
-const SAME_IN_BOTH = new Set(['Phone', 'Email', 'WhatsApp', 'LinkedIn', 'GitHub', 'WSL2', 'ChatGPT'])
+const SAME_IN_BOTH = new Set([
+  'Phone',
+  'Email',
+  'WhatsApp',
+  'LinkedIn',
+  'GitHub',
+  'WSL2',
+  'ChatGPT',
+  // Employer names.
+  'Artworks International',
+  'Bluetek CI',
+  'NGSER',
+  'Concentrix',
+])
 
 describe('French translations', () => {
   it('finds the t() literals (guards the extraction regex itself)', () => {

@@ -379,6 +379,12 @@
   font-weight: 500;
 }
 
+/* Pulls the chips up under the company line's margin when a summary sits between them. */
+.timeline__summary {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
 /* — ARCHIVIA — */
 
 .credential-group + .credential-group {

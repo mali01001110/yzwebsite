@@ -34,11 +34,15 @@ export function NexoraSection() {
               </span>
               <article className="panel timeline__card">
                 <p className="timeline__period">
-                  {entry.period}
+                  {t(entry.period)}
                   {entry.current && <span className="timeline__now">{t('Current')}</span>}
                 </p>
                 <h3 className="timeline__role">{t(entry.role)}</h3>
-                <p className="timeline__company">{entry.company}</p>
+                <p className="timeline__company">
+                  {t(entry.company)}
+                  {entry.location && ` · ${entry.location}`}
+                </p>
+                {entry.summary && <p className="timeline__summary">{t(entry.summary)}</p>}
                 <ul className="chips" aria-label={t('Focus areas')}>
                   {entry.tags.map((tag) => (
                     <li key={tag} className="chip">
