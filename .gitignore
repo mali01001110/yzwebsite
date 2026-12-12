@@ -34,3 +34,9 @@ frontend/assets-src/
 
 # Visual reference for the design (plan.md). Kept locally, never published.
 /Cosmic Portfolio Landing Page.png
+
+# Project docs and agent instructions. Kept locally, never published.
+/README.md
+/CLAUDE.md
+/agent.md
+/plan.md
