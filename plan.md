@@ -85,7 +85,7 @@ panorama is regenerated.**
 | Resume / Cover letter | `src/assets/resume.jpg`, existing cover-letter text |
 | Skills | The brief's lists (authoritative), plus real extras from the old `pages/Skills.jsx` |
 | Projects | The 9 existing projects (old `pages/MyProjects.jsx`). No live URLs on record |
-| Experience | **Software Developer + IT Technician, Artworks International, Dec 2026 – Present** (supplied by the user). Freelance Web Developer (Sept 2026 – present), Bluetek CI (Jul 2026), NGSER (May – Jun 2026, internship) and Concentrix (Dec 2024 – Jan 2025), transcribed from the résumé `src/assets/resume.webp` |
+| Experience | **Software Developer + IT Technician, Artworks International, Cocody, Dec 2026 – Present** (supplied by the user). Freelance Web Developer (Sept 2026 – present), Bluetek CI (Jul 2026), NGSER (May – Jun 2026, internship) and Concentrix (Dec 2024 – Jan 2025), transcribed from the résumé `src/assets/resume.webp` |
 | Certifications | CS50x, CS50P (Harvard Online, 2026), CNFDI Information Security Certificate (2024) |
 | Education | Baccalaureate, CSM Cocody 2007; Undergraduate Degree in Law, UA 2010 |
 | Contact | Email, phone, WhatsApp, LinkedIn, GitHub, Facebook, Instagram, TikTok, YouTube (old `data/social.js`, `pages/Contact.jsx`) |

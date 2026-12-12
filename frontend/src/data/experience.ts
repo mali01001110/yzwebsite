@@ -1,9 +1,9 @@
 /**
  * Professional experience, newest first.
  *
- * Only roles on record are listed: the Artworks International role was
- * supplied by the owner, the others are transcribed from the résumé
- * (src/assets/resume.webp). Do not add dates, responsibilities or
+ * Only roles on record are listed: the Artworks International role (and its
+ * Cocody location) was supplied by the owner, the others are transcribed
+ * from the résumé (src/assets/resume.webp). Do not add dates, responsibilities or
  * achievements that are not on record (CLAUDE.md §2).
  * The brief's Orange Côte d'Ivoire role is excluded at the owner's request.
  */
@@ -28,6 +28,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     id: 'artworks-international',
     role: 'Software Developer + IT Technician',
     company: 'Artworks International',
+    location: 'Cocody',
     period: 'December 2026 – Present',
     current: true,
     tags: ['Software development', 'IT support'],
