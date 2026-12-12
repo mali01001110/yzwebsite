@@ -126,4 +126,10 @@
   --z-hud: 20;
   --z-nav: 30;
   --z-skip: 50;
+  /* Above everything, the skip link included: it is the pointer. */
+  --z-cursor: 60;
+
+  /* — Star cursor — */
+  --size-cursor: 28px;
+  --size-sparkle: 8px;
 }

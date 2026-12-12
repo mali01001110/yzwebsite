@@ -162,6 +162,7 @@ panorama seam, and writes the size manifest.
 - Favicon: the Smartone Metaware quill replaced by the site's brand mark.
 - Experience: the Orange Côte d'Ivoire role from the brief is excluded.
 - Experience: the four résumé roles added (freelance, Bluetek CI, NGSER, Concentrix), with locations and the résumé's one-line summaries; periods and employers now translate.
+- Pointer: the mouse arrow is replaced by a round blue star (glowing orb with four slowly spinning glint rays) that leaves a long sparkle trail. Mouse and trackpad only; the native cursor returns over text fields and open dialogs; reduced motion keeps a static orb with no trail.
 
 ## 9. Verification log
 

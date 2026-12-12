@@ -39,6 +39,29 @@ export const STAGGER = {
   cards: 0.09,
 } as const
 
+/** The star cursor (components/StarCursor.tsx). */
+export const CURSOR = {
+  /** One full turn every six seconds: alive, never busy. */
+  spin: { duration: DURATION.crawl * 6, ease: EASE.linear, repeat: Infinity },
+  twinkle: { duration: DURATION.crawl * 1.6, ease: EASE.inOut, repeat: Infinity },
+  /** Long enough that the trail reads as a tail, not a flicker. */
+  sparkle: { duration: DURATION.crawl * 1.4, ease: EASE.smooth },
+  /** Showing and hiding the star (entering a text field, leaving the window). */
+  fade: { duration: DURATION.fast, ease: EASE.smooth },
+  /** Reduced motion: state changes land at once, with no spring. */
+  snap: { duration: 0 },
+} as const satisfies Record<string, Transition>
+
+/**
+ * Trail geometry, in CSS pixels. A fixed pool is recycled, so a fast flick
+ * never creates DOM nodes; the spawn distance keeps the trail empty at rest.
+ */
+export const TRAIL = {
+  poolSize: 36,
+  spawnDistance: 10,
+  drift: 26,
+} as const
+
 export const TRANSITION = {
   enter: { duration: DURATION.slow, ease: EASE.smooth },
   /** Exits are shorter than entrances (make-interfaces-feel-better). */

@@ -21,4 +21,6 @@ export function useMediaQuery(query: string): boolean {
 export const MEDIA = {
   mobile: '(max-width: 640px)',
   compact: '(max-width: 1024px)',
+  /** A mouse or trackpad: the only devices that get the star cursor. */
+  finePointer: '(hover: hover) and (pointer: fine)',
 } as const

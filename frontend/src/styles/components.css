@@ -784,3 +784,120 @@ textarea.field__input {
     padding: var(--space-6) var(--space-5);
   }
 }
+
+/* ==========================================================================
+   Star cursor (StarCursor.tsx). Blue and cyan are allowed here: the pointer
+   is an interactive accent, never a surface.
+   Every element is centred on the hotspot with static negative offsets, never
+   a CSS transform: Motion owns `transform` on these nodes.
+   ========================================================================== */
+
+.star-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cursor);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star-cursor__pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.star-cursor__body {
+  position: absolute;
+  top: calc(var(--size-cursor) / -2);
+  left: calc(var(--size-cursor) / -2);
+  width: var(--size-cursor);
+  height: var(--size-cursor);
+}
+
+.star-cursor__halo {
+  position: absolute;
+  inset: -60%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--rgb-blue), 0.5) 0%, rgba(var(--rgb-blue), 0) 70%);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.star-cursor__rays,
+.star-cursor__core {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: filter var(--duration-fast) var(--ease-out);
+}
+
+.star-cursor__rays {
+  fill: rgba(var(--rgb-cyan), 0.75);
+  filter: drop-shadow(0 0 2px rgba(var(--rgb-blue), 0.9));
+}
+
+.star-cursor__core {
+  filter: drop-shadow(0 0 4px rgba(var(--rgb-blue), 0.95));
+}
+
+.star-cursor__stop--core {
+  stop-color: rgb(var(--rgb-ink));
+}
+
+.star-cursor__stop--mid {
+  stop-color: rgb(var(--rgb-cyan));
+}
+
+.star-cursor__stop--edge {
+  stop-color: rgb(var(--rgb-blue));
+}
+
+/* Hover is not carried by scale alone: the glow shifts brighter and cooler too. */
+.star-cursor[data-mode='hover'] .star-cursor__halo {
+  background: radial-gradient(circle, rgba(var(--rgb-cyan), 0.45) 0%, rgba(var(--rgb-blue), 0) 70%);
+}
+
+.star-cursor[data-mode='hover'] .star-cursor__core {
+  filter: drop-shadow(0 0 7px rgba(var(--rgb-cyan), 0.95));
+}
+
+.star-cursor[data-mode='hover'] .star-cursor__rays {
+  fill: rgba(var(--rgb-ink), 0.9);
+}
+
+.star-cursor__sparkle {
+  position: absolute;
+  top: calc(var(--size-sparkle) / -2);
+  left: calc(var(--size-sparkle) / -2);
+  width: var(--size-sparkle);
+  height: var(--size-sparkle);
+  background: rgb(var(--rgb-blue));
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.star-cursor__sparkle:nth-child(odd) {
+  background: rgb(var(--rgb-cyan));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* A modal <dialog> renders in the top layer, above any z-index, so the star
+     would vanish under it: while one is open (.has-modal) the native cursors,
+     pointer hands included, come back untouched. */
+  html.has-star-cursor:not(.has-modal),
+  html.has-star-cursor:not(.has-modal) * {
+    cursor: none;
+  }
+
+  /* Text fields keep the native caret (StarCursor.tsx hides the star there).
+     The selector must out-rank the rule above, hence the repeated prefix. */
+  html.has-star-cursor:not(.has-modal) :is(input, textarea, select, [contenteditable]) {
+    cursor: auto;
+  }
+}
+
+html.has-modal .star-cursor {
+  visibility: hidden;
+}
