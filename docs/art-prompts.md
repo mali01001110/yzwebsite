@@ -80,14 +80,15 @@ Shared suffix: *cinematic sci-fi digital painting, purple dominant palette, no s
 | ARCHIVIA | crystalline purple alien highlands, huge luminous violet and lavender crystal formations rising from mountains, glowing cyan inner light, an ancient archive structure among the crystals, starry purple sky |
 | CONTACTUS | remote alien communication station on a purple coastal cliff, large satellite dish array and antenna mast with cyan signal beams into the starry violet sky, calm purple ocean, white moon |
 
-NEXORA's current file is cropped from the sheet's review render (768×512,
-upscaled) because the daily Spline quota ran out mid-export. Re-export it at
-full resolution from frame *Territory landmarks sheet → nexora*.
+NEXORA was first shipped as a 768×512 crop of the sheet's review render (the
+daily quota ran out mid-export); it was re-exported at full resolution from
+frame *Territory landmarks sheet → nexora* on 2026-12-12.
 
-## Project covers — `projects/<slug>.webp` (pending export)
+## Project covers — `projects/<slug>.webp`
 
-Generated in frame *Project covers sheet* of the Spline file; not exported yet
-(quota). Until they are, cards show the PROJECTIA landmark (`COVER_FALLBACK`).
+Generated in frame *Project covers sheet* of the Spline file and exported on
+2026-12-12. A cover missing from the manifest falls back to the PROJECTIA
+landmark (`COVER_FALLBACK`).
 Each is a stylised illustration, never a fake screenshot.
 
 | Slug | Prompt |

@@ -102,8 +102,8 @@ panorama is regenerated.**
 | `planet/clouds` | dropped: clouds are painted into the surface | n/a |
 | `moon/*` | generated and made pearly and shiny, then **removed from the site** at the owner's request | removed |
 | `nebula/nebula-a.webp`, `nebula-b.webp` (+ `-sm`) | generated | [x] |
-| `territories/<id>.webp` ×7 (+ `-sm`) | generated. NEXORA is cropped from a review render and needs a full-resolution re-export | [x] |
-| `projects/<slug>.webp` ×9 | generated in Spline but **not exported yet** (daily quota). Cards fall back to the PROJECTIA art | [ ] |
+| `territories/<id>.webp` ×7 (+ `-sm`) | generated. NEXORA re-exported at full resolution 2026-12-12 | [x] |
+| `projects/<slug>.webp` ×9 | generated and exported 2026-12-12 | [x] |
 
 All prompts are recorded in `docs/art-prompts.md`. Images are processed by
 `frontend/scripts/optimize-assets.mjs`, which converts to WebP, fixes the
@@ -117,14 +117,14 @@ panorama seam, and writes the size manifest.
 - [x] **1.** Stash the WIP, create branch `purple-planet` from `main`, ignore `ECC/`, set up dependencies, TS, ESLint and Vitest
 - [x] **2.** Capability spike. The Spline generation, edit and export path works (see `docs/art-prompts.md`). Framer project created
 - [x] **3.** Framer design-reference board: tokens, text styles, components, territory atlas. The image tiles render empty in Framer's screenshot API; check them in the editor
-- [x] **4.** Artwork generation, optimisation, longitude verification. Project covers still to export
+- [x] **4.** Artwork generation, optimisation, longitude verification
 - [x] **5.** Design system and architecture (tokens, presets, data, i18n port)
 - [x] **6.** Space environment and planet (stars, nebula, planet layers, scroll→rotation, markers)
 - [x] **7.** The seven territory sections with real content
 - [x] **8.** Navigation (top bar, dot rail, docked territory card, mobile pill nav and sheet)
 - [x] **9.** Responsive: desktop, tablet and mobile checked with headless-Chrome screenshots
 - [x] **10.** Tests (219 passing), ADR 0003, README, build, commit
-- [ ] **11.** Final polish once the project covers are exported
+- [x] **11.** Project covers exported and checked at 1440 / 390; NEXORA at full resolution
 
 ## 6. Definition of done
 
@@ -138,8 +138,8 @@ panorama seam, and writes the size manifest.
 
 ## 7. Open items
 
-- [ ] **Project covers**: export the 9 covers from the Spline frame *Project covers sheet* once the daily MCP quota resets, then run `npm run assets`.
-- [ ] **NEXORA landmark**: re-export it at full resolution. The current file is a 768px crop.
+- [x] **Project covers**: exported from the Spline frame *Project covers sheet* (2026-12-12).
+- [x] **NEXORA landmark**: re-exported at full resolution (1264×848 source).
 - [ ] **Orange Côte d'Ivoire** role: the brief mentions it, but the owner hasn't confirmed it. It stays out of the site until confirmed. A TODO lives in `experience.ts`.
 - [ ] **Favicon / brand mark**: ask before replacing the current "Smartone Metaware" quill.
 - [ ] **Framer board images**: the reference and atlas image tiles render empty in Framer's screenshot API. Check them in the editor.
@@ -164,3 +164,6 @@ panorama seam, and writes the size manifest.
 - 2026-12-11: reduced motion (emulated). Navigation jumps instantly, aria-current and heading focus move, the hash updates and the planet snaps to the territory.
 - 2026-12-11: headless-Chrome screenshots at 1440 / 820 / 390 px for all territories. No horizontal overflow and no console errors (the analytics beacon only 502s when Django is down).
 - Local-only finding, not fixed (backend scope): the local SQLite database is missing an analytics migration (no such column: analytics_session.import_source). Run python manage.py migrate locally when convenient.
+- 2026-12-12: contact form throttle verified locally. The 11th POST within an hour returned 429 and the form showed the "Too many messages" message.
+- 2026-12-12: keyboard-only pass in headless Chrome. The skip link is the first stop and moves focus to `<main>`. All of the first 45 stops show the cyan focus ring and are on screen. Project title buttons are 24px tall: they meet WCAG 2.2 AA (24px) but not this project's 44px target.
+- 2026-12-12: 9 project covers and the full-resolution NEXORA exported from Spline and optimised. All covers load at 1440 / 390 with no console errors.
