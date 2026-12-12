@@ -1,4 +1,5 @@
 import { LazyMotion } from 'motion/react'
+import { CursorLayer } from './components/CursorLayer'
 import { MobileNav } from './components/MobileNav'
 import { PlanetProvider } from './components/PlanetProvider'
 import { PlanetStage } from './components/PlanetStage'
@@ -44,6 +45,7 @@ export function App() {
           <MobileNav />
           <ScrollProgress />
           <TerritoryIndicator />
+          <CursorLayer />
           <main id="main" className="territories" tabIndex={-1}>
             <OriginSection />
             <NexusSection />
