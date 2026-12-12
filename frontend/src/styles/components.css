@@ -372,6 +372,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: var(--target-min);
   text-align: left;
   transition: color var(--duration-fast) var(--ease-out);
 }

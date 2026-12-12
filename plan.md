@@ -143,6 +143,8 @@ panorama seam, and writes the size manifest.
 - [x] **Orange Côte d'Ivoire** role: excluded at the owner's request (2026-12-12).
 - [x] **Favicon / brand mark**: replaced the "Smartone Metaware" quill with the site's own brand mark (`BrandMark.tsx` geometry on a void tile), at the owner's request (2026-12-12).
 - [ ] **Framer board images**: the reference and atlas image tiles render empty in Framer's screenshot API. Check them in the editor.
+- [x] **Touch targets**: the project title buttons now meet the 44px minimum. An audit of every focusable element at 1440 and 390 found none under 44×44.
+- [x] **Social share image**: `og:image` and `twitter:image` pointed at an SVG, which most platforms don't render. They now use a 1200×630 JPEG (`/assets/og/og-image.jpg`) with a large-image Twitter card.
 - [ ] Nothing is pushed, deployed, or published (including the Framer project) without explicit authorization.
 
 ## 8. Owner changes during the build
@@ -166,7 +168,8 @@ panorama seam, and writes the size manifest.
 - 2026-12-11: contact form tested end to end against local Django via the Vite proxy. An empty submit flags all fields and focuses Name. A valid submit returned 201, showed the success message and cleared the form.
 - 2026-12-11: reduced motion (emulated). Navigation jumps instantly, aria-current and heading focus move, the hash updates and the planet snaps to the territory.
 - 2026-12-11: headless-Chrome screenshots at 1440 / 820 / 390 px for all territories. No horizontal overflow and no console errors (the analytics beacon only 502s when Django is down).
-- Local-only finding, not fixed (backend scope): the local SQLite database is missing an analytics migration (no such column: analytics_session.import_source). Run python manage.py migrate locally when convenient.
+- Local-only finding, resolved 2026-12-12: the local SQLite database was missing analytics migration 0005 (`analytics_session.import_source`). Applied with `manage.py migrate analytics` after a backup. Production applies it from `startCommand`.
 - 2026-12-12: contact form throttle verified locally. The 11th POST within an hour returned 429 and the form showed the "Too many messages" message.
 - 2026-12-12: keyboard-only pass in headless Chrome. The skip link is the first stop and moves focus to `<main>`. All of the first 45 stops show the cyan focus ring and are on screen. Project title buttons are 24px tall: they meet WCAG 2.2 AA (24px) but not this project's 44px target.
 - 2026-12-12: 9 project covers and the full-resolution NEXORA exported from Spline and optimised. All covers load at 1440 / 390 with no console errors.
+- 2026-12-12: touch-target audit at 1440 and 390: no focusable element is under 44×44 px. Share image is in `dist/assets/og/` and served by WhiteNoise from the dist root.

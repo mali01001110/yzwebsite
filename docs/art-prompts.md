@@ -102,3 +102,9 @@ Each is a stylised illustration, never a fake screenshot.
 | yzwebsite | abstract illustration of a personal portfolio website as a glowing purple planet with orbiting interface panels and code brackets, cyan accents, sleek sci-fi digital art, no text, no logos |
 | aetherium-celeste | cinematic atlas of a fictional planetary system, several stylized purple and lavender planets on elegant orbital rings with star charts and cyan coordinate lines, sleek sci-fi digital art, no text, no sun |
 | lyons-gallery | abstract illustration of a family photo gallery, floating polaroid photo frames glowing in warm violet light arranged in a mosaic wall, cyan accents, sleek digital art, no faces, no text |
+
+## Social share image — `assets/og/og-image.jpg`
+
+Not generated: a 1200×630 headless-Chrome screenshot of the live hero (dev
+server, 2026-12-12), saved as JPEG. It is not produced by the optimiser.
+Recapture it whenever the hero changes visibly.
